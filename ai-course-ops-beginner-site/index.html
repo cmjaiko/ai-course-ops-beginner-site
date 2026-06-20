@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI课职场运营｜费曼学习系统</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">AI课、职场和运营</p>
+      <h1>费曼学习系统</h1>
+    </div>
+    <nav class="topNav" aria-label="页面导航">
+      <button class="navLink" data-scroll="courses">课程路径</button>
+      <button class="navLink" data-scroll="cards">知识闪卡</button>
+      <button class="navLink" data-scroll="feynman">费曼测试</button>
+      <button class="navLink" data-scroll="prompts">提示词库</button>
+      <button class="navLink" data-scroll="cases">案例拆解</button>
+    </nav>
+    <div class="progressBox">
+      <span id="progressText">0%</span>
+      <div class="progressTrack"><div id="progressBar"></div></div>
+    </div>
+  </header>
+
+  <main class="siteMain">
+    <section class="productHero">
+      <div class="heroInner">
+        <p class="heroTag">给运营新人的 5 天入门系统</p>
+        <h2>把资料库学成能干活的 AI 课运营能力</h2>
+        <p>基于“AI课、职场和运营”文件夹提炼，不公开原始资料。你会用费曼法讲清楚课程卖点、用户画像、内容获客、成交转化和社群交付。</p>
+        <div class="heroActions">
+          <button data-scroll="courses">从课程路径开始</button>
+          <button class="secondary" data-scroll="feynman">直接做费曼测试</button>
+        </div>
+      </div>
+      <div class="heroStats">
+        <div><strong>5</strong><span>学习阶段</span></div>
+        <div><strong>9</strong><span>核心概念</span></div>
+        <div><strong>6</strong><span>用户案例</span></div>
+      </div>
+    </section>
+
+    <section id="courses" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Learning Path</p>
+          <h2>课程路径</h2>
+          <p>从“我不懂运营”到“我能拆业务、写话术、做交付”。</p>
+        </div>
+      </div>
+      <div id="coursePath" class="coursePath"></div>
+    </section>
+
+    <section id="cards" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Flashcards</p>
+          <h2>知识闪卡</h2>
+          <p>点开卡片，用小白语言理解关键概念。</p>
+        </div>
+      </div>
+      <div class="filterRow" id="cardFilters"></div>
+      <div id="flashcards" class="flashcardGrid"></div>
+    </section>
+
+    <section id="feynman" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Feynman Test</p>
+          <h2>费曼测试</h2>
+          <p>先自己讲，再对照参考答案。讲不明白的地方，就是你真正该补的洞。</p>
+        </div>
+      </div>
+      <div class="feynmanLayout">
+        <aside class="questionList" id="questionList"></aside>
+        <article class="practicePanel">
+          <div id="questionBrief" class="conceptBrief"></div>
+          <label for="answerInput">第一遍：讲给完全不懂运营的新同事</label>
+          <textarea id="answerInput" rows="8" placeholder="不要堆术语。说清楚：它是什么、为什么重要、在 AI 课运营里怎么用。"></textarea>
+          <div class="actions">
+            <button id="showReference">对照参考答案</button>
+            <button id="saveAnswer" class="secondary">保存并标记掌握</button>
+            <button id="clearAnswer" class="ghost">清空</button>
+          </div>
+          <div id="referenceBox" class="diagnosis empty">写完后点击“对照参考答案”。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="prompts" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Prompt Library</p>
+          <h2>提示词库</h2>
+          <p>这些不是原始资料，而是根据资料提炼出的可复用工作模板。</p>
+        </div>
+      </div>
+      <div id="promptGrid" class="promptGrid"></div>
+    </section>
+
+    <section id="cases" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Case Study</p>
+          <h2>案例拆解</h2>
+          <p>把 1V1 学员答疑提炼成匿名业务案例，用于理解用户和转化。</p>
+        </div>
+      </div>
+      <div id="caseGrid" class="caseGrid"></div>
+    </section>
+
+    <section class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Safe Publish</p>
+          <h2>安全发布说明</h2>
+          <p>本网站发布包只包含 HTML/CSS/JS 和提炼后的学习内容，不包含原始 PDF、DOC、Markdown 资料。</p>
+        </div>
+      </div>
+      <div class="safeBox">
+        <p><strong>不会公开：</strong>运营知识库/01_原始资料 里的 PDF、DOC、逐字稿、1V1 原文。</p>
+        <p><strong>会公开：</strong>学习路径、概念解释、匿名案例摘要、提示词模板、费曼测试题。</p>
+        <p><strong>学习记录：</strong>只存在访问者自己的浏览器 localStorage，不上传服务器。</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">已复制</div>
+  <script src="app.js"></script>
+</body>
+</html>
