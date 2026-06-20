@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI课、职场和运营｜新手费曼学习站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">基于“AI课、职场和运营”文件夹</p>
+      <h1>新手费曼学习站</h1>
+    </div>
+    <div class="progressBox">
+      <span id="progressText">0%</span>
+      <div class="progressTrack"><div id="progressBar"></div></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <button class="nav active" data-view="start">入门总览</button>
+      <button class="nav" data-view="roadmap">学习路线</button>
+      <button class="nav" data-view="practice">费曼练习</button>
+      <button class="nav" data-view="quiz">小测验</button>
+      <button class="nav" data-view="sources">资料地图</button>
+      <button class="nav" data-view="notes">学习记录</button>
+    </aside>
+
+    <section class="content">
+      <section id="start" class="view active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">给刚转运营的新手</p>
+            <h2>先把资料学成“能干活”的运营地图</h2>
+            <p>这个站只使用 `AI课、职场和运营` 文件夹：AI 课程资料、1V1 学员答疑、职场资料、运营资料。学习目标不是背知识，而是能讲清楚用户是谁、课程卖什么、内容怎么获客、私域怎么转化、社群怎么交付。</p>
+          </div>
+          <div class="heroStats">
+            <div><strong>5步</strong><span>新手路线</span></div>
+            <div><strong>126</strong><span>业务资料</span></div>
+            <div><strong>6类</strong><span>真实用户</span></div>
+          </div>
+        </div>
+
+        <div class="feynmanSteps">
+          <div><span>1</span><strong>看懂</strong><p>先读小白解释，抓住最小概念。</p></div>
+          <div><span>2</span><strong>复述</strong><p>不用术语，讲给完全不懂的人。</p></div>
+          <div><span>3</span><strong>举例</strong><p>必须放进 AI 课运营场景。</p></div>
+          <div><span>4</span><strong>补洞</strong><p>回到对应资料，修正你的解释。</p></div>
+        </div>
+
+        <div class="sectionTitle">
+          <h3>今天先做这 3 件事</h3>
+          <button id="resetProgress" class="ghost">重置进度</button>
+        </div>
+        <div id="starterCards" class="cardGrid"></div>
+      </section>
+
+      <section id="roadmap" class="view">
+        <div class="sectionTitle">
+          <div>
+            <p class="eyebrow">Beginner Roadmap</p>
+            <h2>5 天快速入门路线</h2>
+          </div>
+          <select id="roadmapFilter">
+            <option value="all">全部</option>
+            <option value="day1">第 1 天</option>
+            <option value="day2">第 2 天</option>
+            <option value="day3">第 3 天</option>
+            <option value="day4">第 4 天</option>
+            <option value="day5">第 5 天</option>
+          </select>
+        </div>
+        <div id="lessonList" class="moduleList"></div>
+      </section>
+
+      <section id="practice" class="view">
+        <div class="practicePanel">
+          <div class="practiceHead">
+            <div>
+              <p class="eyebrow">Feynman Practice</p>
+              <h2>讲明白才是真的学会</h2>
+            </div>
+            <select id="lessonSelect"></select>
+          </div>
+          <div id="lessonBrief" class="conceptBrief"></div>
+          <label for="explainInput">用自己的话解释给“完全不懂运营的新同事”</label>
+          <textarea id="explainInput" rows="8" placeholder="例：用户画像不是年龄性别这种标签，而是我知道这个学员为什么会买 AI 课、怕什么、想要什么结果，所以我能写出更贴近他的内容和话术。"></textarea>
+          <div class="actions">
+            <button id="checkExplain">检查解释</button>
+            <button id="saveExplain" class="secondary">保存并标记完成</button>
+          </div>
+          <div id="diagnosis" class="diagnosis empty">写完后点击检查。标准：小白能懂、有业务例子、能说出下一步动作。</div>
+        </div>
+      </section>
+
+      <section id="quiz" class="view">
+        <div class="sectionTitle">
+          <div>
+            <p class="eyebrow">Beginner Quiz</p>
+            <h2>10 分钟自测</h2>
+          </div>
+          <button id="newQuiz" class="secondary">换一组</button>
+        </div>
+        <div id="quizList" class="quizList"></div>
+      </section>
+
+      <section id="sources" class="view">
+        <div class="sectionTitle">
+          <div>
+            <p class="eyebrow">Source Map</p>
+            <h2>资料地图</h2>
+          </div>
+          <input id="sourceSearch" type="search" placeholder="搜索：AI课、1V1、职场、运营、文案、成交">
+        </div>
+        <div id="sourceList" class="sourceList"></div>
+      </section>
+
+      <section id="notes" class="view">
+        <div class="sectionTitle">
+          <div>
+            <p class="eyebrow">Learning Notes</p>
+            <h2>我的学习记录</h2>
+          </div>
+          <button id="exportNotes" class="secondary">导出记录</button>
+        </div>
+        <div id="noteList" class="noteList"></div>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
