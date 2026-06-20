@@ -400,3 +400,304 @@ textarea {
   .sidebar { grid-template-columns: repeat(2, 1fr); }
   .hero, .practicePanel, .moduleCard { padding: 18px; }
 }
+
+/* Product-style GitHub Pages site */
+.topNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.navLink {
+  min-height: 34px;
+  padding: 0 12px;
+  border-color: var(--line);
+  background: white;
+  color: var(--muted);
+}
+
+.navLink:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.siteMain {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.productHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: stretch;
+  padding: 48px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #173b37, #0f766e);
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+.heroInner h2 {
+  font-size: 42px;
+  max-width: 760px;
+}
+
+.heroInner p:not(.heroTag) {
+  max-width: 720px;
+  margin-top: 16px;
+  color: rgba(255,255,255,.82);
+  line-height: 1.8;
+}
+
+.heroTag {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  padding: 0 12px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.16);
+  color: #fff;
+  font-weight: 700;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.productHero .heroStats {
+  grid-template-columns: 1fr;
+}
+
+.productHero .heroStats div {
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.18);
+}
+
+.productHero .heroStats strong,
+.productHero .heroStats span {
+  color: white;
+}
+
+.sectionBand {
+  padding: 56px 0 8px;
+  scroll-margin-top: 90px;
+}
+
+.centered {
+  justify-content: center;
+  text-align: center;
+}
+
+.centered p:not(.eyebrow) {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.coursePath {
+  display: grid;
+  gap: 16px;
+}
+
+.courseModule,
+.promptCard,
+.caseCard,
+.safeBox {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.courseModule h3,
+.promptCard h3,
+.caseCard h3 {
+  margin: 10px 0;
+}
+
+.moduleBadge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.pathArrow {
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 22px;
+  text-align: center;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.filterBtn {
+  min-height: 34px;
+  background: white;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.filterBtn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.flashcardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.flipCard {
+  min-height: 220px;
+  perspective: 1000px;
+}
+
+.flipCard.mastered {
+  opacity: .72;
+}
+
+.flipInner {
+  position: relative;
+  min-height: 220px;
+  transition: transform .45s ease;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.flipCard.flipped .flipInner {
+  transform: rotateY(180deg);
+}
+
+.flipFront,
+.flipBack {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.flipBack {
+  transform: rotateY(180deg);
+  background: #173b37;
+  color: white;
+}
+
+.flipBack p {
+  color: rgba(255,255,255,.84);
+}
+
+.feynmanLayout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.questionList {
+  display: grid;
+  gap: 8px;
+  align-self: start;
+}
+
+.qButton {
+  justify-content: flex-start;
+  background: white;
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.qButton.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.promptGrid,
+.caseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.promptCard pre {
+  white-space: pre-wrap;
+  min-height: 150px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #173b37;
+  color: white;
+  line-height: 1.7;
+}
+
+.safeBox {
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  box-shadow: var(--shadow);
+  transition: all .2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 920px) {
+  .productHero,
+  .feynmanLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .heroInner h2 {
+    font-size: 30px;
+  }
+
+  .topNav {
+    width: 100%;
+  }
+
+  .navLink {
+    flex: 1;
+  }
+}

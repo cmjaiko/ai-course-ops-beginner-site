@@ -1,346 +1,406 @@
-const base = "../运营知识库/01_原始资料/楚哥ima/AI课、职场和运营";
-
-const lessons = [
+const courses = [
   {
-    id: "day1-map",
-    day: "day1",
-    title: "第 1 天：先看懂 AI 课运营在干什么",
-    badge: "业务地图",
-    beginner: "你不是在整理资料，而是在帮助一门 C 端 AI 课完成获客、转化、交付和复购。",
-    learn: "理解完整链路：内容/活动获客 -> 私域承接 -> 信任建立 -> 课程成交 -> 学习交付 -> 作业促活 -> 案例沉淀。",
-    feynman: "请向新同事解释：AI 课运营为什么不是简单发通知，而是管理用户从陌生到学出结果的路径？",
-    output: "画出一张自己的 AI 课运营链路图。",
-    sources: ["楚哥AI课/第3期直播逐字稿", "楚哥1V1答疑", "职场和运营/运营资料/理论知识"]
+    id: "map",
+    phase: "第 1 阶段",
+    title: "看懂 AI 课运营链路",
+    desc: "从内容获客到社群交付，先建立完整业务地图。",
+    lessons: ["业务链路", "课程卖点", "学习目标"],
+    output: "画出 AI 课运营链路图"
   },
   {
-    id: "day1-product",
-    day: "day1",
-    title: "第 1 天：把课程内容翻译成用户结果",
-    badge: "产品理解",
-    beginner: "用户买的不是 AI 工具，而是希望自己能写文案、做选题、搞增长、搭智能体、提升职业竞争力。",
-    learn: "把第 3 期 6 讲理解成 6 个用户收益：提示词、AI 写作、爆款流量、用户增长、数字员工、人生增长系统。",
-    feynman: "请用小白能懂的话解释：为什么“教 AI 工具”不如“帮用户拿结果”更适合卖课？",
-    output: "写出 6 条课程卖点，每条都用“让你能够……”开头。",
-    sources: ["楚哥AI课/第3期直播逐字稿", "楚哥AI课/2504AI基础课"]
+    id: "users",
+    phase: "第 2 阶段",
+    title: "看懂真实用户",
+    desc: "从 1V1 答疑提炼用户画像、痛点、购买动机和异议。",
+    lessons: ["用户画像", "痛点标签", "异议处理"],
+    output: "做 6 张用户画像卡"
   },
   {
-    id: "day2-users",
-    day: "day2",
-    title: "第 2 天：从 1V1 答疑看懂真实用户",
-    badge: "用户画像",
-    beginner: "用户画像不是年龄、城市、职业标签，而是知道这个人为什么焦虑、为什么想买、为什么犹豫。",
-    learn: "6 类真实用户：服饰电商、消费品运营、内容新媒体、运营转行、餐饮线上、电商行业运营。",
-    feynman: "请解释：为什么做 AI 课转化前，要先看 1V1 学员答疑？",
-    output: "做 6 张用户卡片：背景、痛点、购买动机、犹豫点、可承诺结果。",
-    sources: ["楚哥1V1答疑"]
+    id: "content",
+    phase: "第 3 阶段",
+    title: "把痛点变成内容",
+    desc: "将转行焦虑、涨薪、AI 提效、项目包装变成内容选题。",
+    lessons: ["爆款选题", "朋友圈文案", "短视频脚本"],
+    output: "写 20 个内容选题"
   },
   {
-    id: "day2-pain",
-    day: "day2",
-    title: "第 2 天：把痛点变成内容选题",
-    badge: "内容选题",
-    beginner: "内容不是你想说什么，而是用户正在为什么问题焦虑，你用一个标题把他叫住。",
-    learn: "把转行焦虑、涨薪、项目包装、AI 提效、行业内卷、不会落地，变成短视频/朋友圈/社群选题。",
-    feynman: "请解释：什么叫“围绕用户痛点做内容”，并举一个 AI 课的选题例子。",
-    output: "写出 20 个新手也能发的内容选题。",
-    sources: ["楚哥1V1答疑", "职场和运营/运营资料/文案/100个爆款文案.pdf", "运营资料/理论知识/《朱佳航百万流量创作秘籍》.pdf"]
+    id: "conversion",
+    phase: "第 4 阶段",
+    title: "学会成交转化",
+    desc: "让用户相信现在值得学，并回答时间、价格、结果担忧。",
+    lessons: ["信任建立", "销售话术", "私域承接"],
+    output: "整理 10 条异议回应"
   },
   {
-    id: "day3-ops",
-    day: "day3",
-    title: "第 3 天：补齐运营基本功",
-    badge: "运营基础",
-    beginner: "运营的基本语言是用户、渠道、内容、转化、留存、复购、数据复盘。",
-    learn: "知道每个运营动作服务哪个指标：拉新、进群、咨询、报名、到课、作业、案例、转介绍。",
-    feynman: "请用 AI 课程举例解释：什么是转化漏斗？",
-    output: "写出一个最小运营数据表字段：内容数、线索数、进群数、咨询数、报名数、到课率、作业率、案例数。",
-    sources: ["职场和运营/运营资料/理论知识/运营之光2.0.pdf", "从零开始做运营进阶篇.张亮.pdf", "增长黑客.pdf"]
-  },
-  {
-    id: "day3-career",
-    day: "day3",
-    title: "第 3 天：理解职场叙事和学习动机",
-    badge: "职场动机",
-    beginner: "很多人不是因为喜欢 AI 才学，而是因为担心被替代、想转行、想涨薪、想抓住新机会。",
-    learn: "职场资料第 01-07 节适合做“为什么现在要学 AI”的动机叙事，第 21-31 节适合做转行跳槽内容。",
-    feynman: "请解释：为什么 AI 课内容要讲职场趋势，而不只是讲工具教程？",
-    output: "写一段 200 字的课程开场动机文案。",
-    sources: ["职场和运营/职场资料/第01-07节", "职场资料/第21-31节"]
-  },
-  {
-    id: "day4-conversion",
-    day: "day4",
-    title: "第 4 天：学会基础转化和异议处理",
-    badge: "成交转化",
-    beginner: "成交不是逼用户买，而是回答他的担心：我有没有时间、学不学得会、能不能用上、值不值得。",
-    learn: "常见异议：没时间、怕学不会、觉得贵、担心 AI 变化快、不是运营专业、没有业务场景。",
-    feynman: "请解释：当用户说“我怕学不会”时，为什么不能只说“课程很简单”？",
-    output: "写出 10 条常见异议及回应。",
-    sources: ["运营资料/理论知识/贝琳达老师原创10000字成交秘籍.pdf", "润宇《微信个体创业指南3.0》.pdf", "清风《9月14日直播复盘（2120人）》.pdf"]
-  },
-  {
-    id: "day4-delivery",
-    day: "day4",
-    title: "第 4 天：把听课变成交付结果",
-    badge: "社群交付",
-    beginner: "交付不是把课发完，而是让学员真的做出作业、得到反馈、形成一个小成果。",
-    learn: "课前预习、直播提醒、课后作业、优秀作业展示、未交提醒、周末复盘，是课程运营的交付骨架。",
-    feynman: "请解释：为什么作业打卡是 C 端 AI 课很关键的运营动作？",
-    output: "写出一节 AI 课的课后作业和社群提醒话术。",
-    sources: ["楚哥AI课/逐字稿", "楚哥AI课/2504AI基础课"]
-  },
-  {
-    id: "day5-workflow",
-    day: "day5",
-    title: "第 5 天：把资料变成你的工作资产",
-    badge: "作战台",
-    beginner: "资料本身不会帮你涨能力，只有变成用户画像库、话术库、选题库、SOP 和复盘模板，才会帮你工作变好。",
-    learn: "把文件夹里的资料沉淀成 5 个资产：用户画像、课程卖点、内容选题、异议处理、社群 SOP。",
-    feynman: "请解释：为什么运营新人不能只做读书笔记，而要做可复用的工作资产？",
-    output: "列出你本周要新建的 5 个工作文档。",
-    sources: ["楚哥1V1答疑", "楚哥AI课", "职场和运营/运营资料"]
+    id: "delivery",
+    phase: "第 5 阶段",
+    title: "把听课变成交付结果",
+    desc: "用课前预习、作业打卡、优秀案例和复盘推动学员做出来。",
+    lessons: ["社群 SOP", "作业设计", "案例沉淀"],
+    output: "写一节课的交付 SOP"
   }
 ];
 
-const sources = [
-  { title: "楚哥AI课", type: "课程产品", count: "约 40 个文件", use: "理解课程产品、课程交付、作业设计和卖点提炼", path: `${base}/楚哥AI课`, keywords: "AI课 课程 提示词 写作 爆款 用户运营 智能体 基础课" },
-  { title: "第1期直播逐字稿", type: "课程版本", count: "课件/逐字稿/图片", use: "看早期课程定位、课件讲法、逐字稿表达", path: `${base}/楚哥AI课/第1期直播逐字稿`, keywords: "第1期 逐字稿 课件 AI时代 职场新范式" },
-  { title: "第2期直播逐字稿", type: "课程版本", count: "6 个 PDF", use: "对比课程主题和讲法变化", path: `${base}/楚哥AI课/第2期直播逐字稿`, keywords: "第2期 P1 P2 P3 P4 P5 P6" },
-  { title: "第3期直播逐字稿", type: "课程主线", count: "6 个 PDF", use: "优先学习版本：元提示词、AI写作、爆款流量、用户增长、AI军团、人生增长系统", path: `${base}/楚哥AI课/第3期直播逐字稿`, keywords: "第3期 元提示词 AI写作 爆款流量 用户运营 数字员工 人生增长" },
-  { title: "2504AI基础课", type: "新手入门", count: "14 个 DOC", use: "适合新手补课：AI入门、DeepSeek、职场提效、文案、销售、选题、内容创作", path: `${base}/楚哥AI课/2504AI基础课`, keywords: "基础课 AI入门 DS DeepSeek 职场提效 文案 销售 爆款选题 内容创作" },
-  { title: "楚哥1V1答疑", type: "真实用户", count: "6 篇 Markdown", use: "建立用户画像、痛点、购买动机、异议和案例库", path: `${base}/楚哥1V1答疑`, keywords: "1V1 用户画像 痛点 服饰 电商 消费品 内容 餐饮 转行" },
-  { title: "职场资料", type: "学习动机", count: "44 个 PDF", use: "支撑 AI 替代、职业转型、涨薪跳槽、影响力、副业创业等内容主题", path: `${base}/职场和运营/职场资料`, keywords: "职场 AI替代 转型 跳槽 简历 面试 谈薪 副业 创业" },
-  { title: "运营资料/文案", type: "内容获客", count: "1 个 PDF", use: "拆解爆款文案和内容表达", path: `${base}/职场和运营/运营资料/文案`, keywords: "文案 爆款 内容 标题" },
-  { title: "运营资料/理论知识", type: "运营方法", count: "34 个 PDF", use: "运营基本功、个人品牌、直播、私域、成交、增长、电商、知识付费", path: `${base}/职场和运营/运营资料/理论知识`, keywords: "运营 增长 私域 成交 直播 IP 知识付费 电商" }
+const cards = [
+  {
+    cat: "课程产品",
+    title: "AI 课卖的不是工具",
+    front: "用户为什么不只是买 AI 工具？",
+    back: "用户买的是结果：写出文案、拆出选题、提升效率、做出业务增长、获得职业竞争力。工具只是路径，结果才是购买理由。"
+  },
+  {
+    cat: "用户洞察",
+    title: "用户画像",
+    front: "用户画像到底是什么？",
+    back: "不是年龄城市职业标签，而是知道这个人为什么焦虑、为什么想买、为什么犹豫、用什么案例能打动他。"
+  },
+  {
+    cat: "运营基础",
+    title: "转化漏斗",
+    front: "什么是 AI 课的转化漏斗？",
+    back: "用户从看到内容、进群、咨询、听直播、报名、到课、交作业、形成案例的路径。漏斗能帮你定位哪一环最弱。"
+  },
+  {
+    cat: "内容获客",
+    title: "痛点选题",
+    front: "什么叫围绕痛点做内容？",
+    back: "不要先问我想说什么，而是问用户现在最焦虑什么。比如“转行运营没经验怎么办”“AI 课学不会怎么办”。"
+  },
+  {
+    cat: "成交转化",
+    title: "异议处理",
+    front: "用户说怕学不会，怎么回应？",
+    back: "不能只说课程简单。要先共情，再说明学习路径、作业反馈、案例证明和最低行动门槛。"
+  },
+  {
+    cat: "社群交付",
+    title: "作业打卡",
+    front: "为什么作业打卡重要？",
+    back: "听懂不等于会了。作业把知识变成结果，也能沉淀案例、提升完课率和转介绍素材。"
+  },
+  {
+    cat: "职场叙事",
+    title: "学习动机",
+    front: "为什么 AI 课要讲职场趋势？",
+    back: "很多学员不是因为喜欢 AI 才学，而是担心被替代、想转行、想涨薪。职场叙事负责激发行动动机。"
+  },
+  {
+    cat: "工作资产",
+    title: "运营作战台",
+    front: "资料怎么变成能力？",
+    back: "资料只有沉淀成用户画像库、课程卖点库、内容选题库、话术库、社群 SOP，才会变成可复用能力。"
+  }
 ];
 
-const quizBank = [
-  { q: "新手学这个文件夹，最先应该理解什么？", options: ["AI课运营的完整业务链路", "所有 PDF 的页数", "先背工具名称"], answer: 0, explain: "先有业务地图，资料才知道放在哪里用。" },
-  { q: "1V1 答疑最适合用来做什么？", options: ["用户画像和痛点库", "替代课程大纲", "当作排版素材"], answer: 0, explain: "1V1 是最接近真实用户需求的资料。" },
-  { q: "课程卖点更适合怎么表达？", options: ["让用户获得具体结果", "我们资料很多", "老师讲了很多工具"], answer: 0, explain: "用户买的是结果感，不是工具列表。" },
-  { q: "运营基础里的转化漏斗是指什么？", options: ["用户从看到内容到报名付费的路径", "一个漂亮图形", "只统计阅读量"], answer: 0, explain: "漏斗帮助你定位哪个环节弱，应该做什么动作。" },
-  { q: "为什么要做课后作业？", options: ["让听懂变成做出来", "让群里更热闹", "让资料显得更多"], answer: 0, explain: "作业是交付结果和案例沉淀的关键抓手。" },
-  { q: "费曼复述不合格最常见的问题是什么？", options: ["只有术语，没有例子和业务场景", "字数太短", "写得太朴素"], answer: 0, explain: "小白听不懂的解释，往往只是把术语换了个顺序。" }
+const questions = [
+  {
+    id: "q1",
+    title: "AI 课运营链路",
+    prompt: "请用 100 字解释：AI 课运营为什么不是简单发通知？",
+    ref: "AI 课运营是在管理用户从陌生到付费、从付费到学出结果的全过程。发通知只是动作之一，更重要的是让用户看见价值、建立信任、完成报名、坚持学习、交出作业，最后形成案例和转介绍。"
+  },
+  {
+    id: "q2",
+    title: "课程卖点",
+    prompt: "请解释：为什么课程卖点要从“工具”改成“结果”？",
+    ref: "用户不为工具名付费，而为自己的结果付费。比如他想提高文案效率、做出爆款选题、搭建智能体、提升求职竞争力。工具只是实现结果的手段，卖点必须翻译成用户能感知的收益。"
+  },
+  {
+    id: "q3",
+    title: "用户画像",
+    prompt: "请解释：为什么 1V1 答疑比泛泛方法论更适合做用户洞察？",
+    ref: "1V1 答疑里有真实用户的背景、困惑、犹豫和表达方式。它能告诉我们用户为什么买、怕什么、想要什么结果。方法论告诉你怎么做，1V1 告诉你该对谁、在什么场景下做。"
+  },
+  {
+    id: "q4",
+    title: "内容获客",
+    prompt: "请用一个例子解释：什么叫把痛点变成内容选题？",
+    ref: "比如用户痛点是“转行运营没经验，不知道怎么入门”。内容选题可以写成“零经验转运营，先别学工具，先搞懂这 5 个运营动作”。这比泛泛写“AI 很重要”更能抓住目标用户。"
+  },
+  {
+    id: "q5",
+    title: "社群交付",
+    prompt: "请解释：为什么作业打卡是课程运营的核心动作？",
+    ref: "作业打卡能把听懂变成做出来。它让学员获得小成果，也让运营知道学员卡在哪里。优秀作业还能变成案例，反过来用于社群激励、销售转化和后续宣传。"
+  }
+];
+
+const prompts = [
+  {
+    title: "用户画像提炼提示词",
+    tag: "用户洞察",
+    body: "请根据以下学员咨询记录，提炼用户画像。输出：1. 背景；2. 当前痛点；3. 购买动机；4. 主要犹豫；5. 最适合打动他的课程卖点；6. 可用于内容选题的原话表达。"
+  },
+  {
+    title: "课程卖点翻译提示词",
+    tag: "产品包装",
+    body: "请把以下课程大纲翻译成面向 C 端用户的结果型卖点。要求每条都用“让你能够……”开头，并标注适合的用户类型、对应痛点和可交付作业。"
+  },
+  {
+    title: "痛点选题生成提示词",
+    tag: "内容获客",
+    body: "请基于以下用户痛点，生成 20 个短视频/朋友圈选题。要求：标题口语化，有冲突感，不制造过度焦虑，标注服务的漏斗环节：拉新、信任、转化或促活。"
+  },
+  {
+    title: "异议处理提示词",
+    tag: "成交转化",
+    body: "请针对用户异议“{填入异议}”，生成 3 种回应：共情型、案例型、行动承诺型。要求语气自然，不夸大承诺，最终引导用户做一个低门槛下一步动作。"
+  },
+  {
+    title: "课后作业设计提示词",
+    tag: "社群交付",
+    body: "请基于本节课主题，设计一个 20 分钟内能完成的课后作业。输出：作业目标、提交格式、优秀标准、社群提醒话术、未提交学员的私聊提醒。"
+  },
+  {
+    title: "费曼复述检查提示词",
+    tag: "学习复盘",
+    body: "请检查我的解释是否符合费曼学习法。标准：小白能懂、没有术语堆砌、有具体例子、能说清楚为什么重要、能落到 AI 课运营场景。请指出 3 个可改进点。"
+  }
+];
+
+const cases = [
+  {
+    title: "运营转行新手",
+    tag: "入门用户",
+    pain: "不懂运营岗位，也不知道 AI 课能帮自己做什么。",
+    insight: "先给业务地图，再给低门槛作业，降低学习焦虑。",
+    action: "用“5 天入门路线”承接，而不是直接丢工具清单。"
+  },
+  {
+    title: "服饰电商运营",
+    tag: "涨薪转型",
+    pain: "做过很多模块，但经历散，市场价值表达不清。",
+    insight: "把经历翻译成内容、私域、转化、用户生命周期能力。",
+    action: "用 AI 做项目复盘和简历项目封装。"
+  },
+  {
+    title: "内容新媒体运营",
+    tag: "内容提效",
+    pain: "会做内容，但选题和文案不稳定，缺少可复制方法。",
+    insight: "AI 课卖点应强调爆款拆解、文案生成、内容工作流。",
+    action: "用痛点选题库和文案提示词提升产出稳定性。"
+  },
+  {
+    title: "餐饮线上运营",
+    tag: "传统行业",
+    pain: "懂线下门店，但线上内容、同城、私域提效不足。",
+    insight: "AI 的价值是把传统经验变成内容、活动和复盘流程。",
+    action: "用 AI 做活动方案、社群话术和复盘模板。"
+  },
+  {
+    title: "电商行业运营",
+    tag: "项目包装",
+    pain: "有平台经验，但身份低、表达浅，难以涨薪。",
+    insight: "不是包装身份，而是讲清楚业务判断和项目结果。",
+    action: "按背景、问题、策略、动作、结果重写项目。"
+  },
+  {
+    title: "消费品产品/运营",
+    tag: "业务操盘",
+    pain: "想把产品、用户、增长经验重新定价。",
+    insight: "AI 应作为业务放大器，不是单独技能标签。",
+    action: "用 AI 做用户洞察、竞品分析、活动复盘和话术生成。"
+  }
 ];
 
 const state = {
-  done: JSON.parse(localStorage.getItem("beginnerDone") || "[]"),
-  notes: JSON.parse(localStorage.getItem("beginnerNotes") || "[]")
+  mastered: JSON.parse(localStorage.getItem("mastered") || "[]"),
+  answers: JSON.parse(localStorage.getItem("answers") || "{}"),
+  currentQuestion: "q1"
 };
 
-const $ = s => document.querySelector(s);
-const $$ = s => Array.from(document.querySelectorAll(s));
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-function persist() {
-  localStorage.setItem("beginnerDone", JSON.stringify(state.done));
-  localStorage.setItem("beginnerNotes", JSON.stringify(state.notes));
+function save() {
+  localStorage.setItem("mastered", JSON.stringify(state.mastered));
+  localStorage.setItem("answers", JSON.stringify(state.answers));
   renderProgress();
 }
 
 function renderProgress() {
-  const pct = Math.round(state.done.length / lessons.length * 100);
+  const total = cards.length + questions.length;
+  const pct = Math.round((state.mastered.length / total) * 100);
   $("#progressText").textContent = `${pct}%`;
   $("#progressBar").style.width = `${pct}%`;
 }
 
-function switchView(id) {
-  $$(".view").forEach(v => v.classList.toggle("active", v.id === id));
-  $$(".nav").forEach(b => b.classList.toggle("active", b.dataset.view === id));
-}
-
-function renderStarter() {
-  $("#starterCards").innerHTML = [lessons[0], lessons[1], lessons[2]].map(item => `
-    <article class="todayCard">
-      <strong>${item.title}</strong>
-      <p>${item.beginner}</p>
-      <div class="moduleActions"><button class="secondary practiceJump" data-id="${item.id}">开始讲明白</button></div>
+function renderCourses() {
+  $("#coursePath").innerHTML = courses.map((course, index) => `
+    <article class="courseModule">
+      <div class="moduleBadge">${course.phase}</div>
+      <h3>${course.title}</h3>
+      <p>${course.desc}</p>
+      <div class="pillRow">${course.lessons.map(item => `<span class="pill">${item}</span>`).join("")}</div>
+      <p><strong>产出：</strong>${course.output}</p>
+      ${index < courses.length - 1 ? '<div class="pathArrow">↓</div>' : ''}
     </article>
   `).join("");
 }
 
-function renderLessons(filter = "all") {
-  const list = filter === "all" ? lessons : lessons.filter(l => l.day === filter);
-  $("#lessonList").innerHTML = list.map(item => {
-    const done = state.done.includes(item.id);
+function renderCardFilters() {
+  const cats = ["全部", ...new Set(cards.map(card => card.cat))];
+  $("#cardFilters").innerHTML = cats.map((cat, index) => `<button class="filterBtn ${index === 0 ? "active" : ""}" data-cat="${cat}">${cat}</button>`).join("");
+}
+
+function renderCards(cat = "全部") {
+  const list = cat === "全部" ? cards : cards.filter(card => card.cat === cat);
+  $("#flashcards").innerHTML = list.map((card, index) => {
+    const id = `card-${card.title}`;
+    const done = state.mastered.includes(id);
     return `
-      <article class="moduleCard">
-        <div class="moduleTop">
-          <div>
-            <span class="badge">${item.badge}</span>
-            <h3>${item.title}</h3>
+      <article class="flipCard ${done ? "mastered" : ""}" data-id="${id}">
+        <div class="flipInner">
+          <div class="flipFront">
+            <span class="badge">${card.cat}</span>
+            <h3>${card.front}</h3>
+            <p>点击翻面</p>
           </div>
-          <span class="badge">${done ? "已完成" : "未完成"}</span>
-        </div>
-        <p><strong>小白解释：</strong>${item.beginner}</p>
-        <p><strong>你要学会：</strong>${item.learn}</p>
-        <p><strong>产出物：</strong>${item.output}</p>
-        <div class="pillRow">${item.sources.map(s => `<span class="pill">${s}</span>`).join("")}</div>
-        <div class="moduleActions">
-          <button class="practiceJump" data-id="${item.id}">做费曼复述</button>
-          <button class="secondary toggleDone" data-id="${item.id}">${done ? "取消完成" : "标记完成"}</button>
+          <div class="flipBack">
+            <span class="badge">${card.title}</span>
+            <p>${card.back}</p>
+            <button class="secondary markCard" data-id="${id}">${done ? "取消掌握" : "标记掌握"}</button>
+          </div>
         </div>
       </article>
     `;
   }).join("");
 }
 
-function renderSelect() {
-  $("#lessonSelect").innerHTML = lessons.map(l => `<option value="${l.id}">${l.title}</option>`).join("");
-  renderBrief(lessons[0].id);
+function renderQuestions() {
+  $("#questionList").innerHTML = questions.map(q => `
+    <button class="qButton ${state.currentQuestion === q.id ? "active" : ""}" data-id="${q.id}">${q.title}</button>
+  `).join("");
+  renderQuestion();
 }
 
-function renderBrief(id) {
-  const item = lessons.find(l => l.id === id);
-  $("#lessonBrief").innerHTML = `
-    <strong>${item.title}</strong>
-    <p>${item.feynman}</p>
-    <p><strong>回看资料：</strong>${item.sources.join("、")}</p>
-    <p><strong>完成标准：</strong>${item.output}</p>
-  `;
+function renderQuestion() {
+  const q = questions.find(item => item.id === state.currentQuestion);
+  $("#questionBrief").innerHTML = `<strong>${q.title}</strong><p>${q.prompt}</p>`;
+  $("#answerInput").value = state.answers[q.id] || "";
+  $("#referenceBox").className = "diagnosis empty";
+  $("#referenceBox").innerHTML = "写完后点击“对照参考答案”。";
 }
 
-function diagnose(text) {
-  const t = text.trim();
-  if (!t) return { cls: "empty", html: "先写一版解释，再检查。" };
-  const misses = [];
-  if (t.length < 80) misses.push("太短了。至少讲清楚：是什么、为什么重要、怎么用。");
-  if (!/比如|例如|举例|假设|拿.*来说/.test(t)) misses.push("缺一个具体例子。请放进 AI 课、学员、内容、社群或转化场景。");
-  if (!/用户|学员|课程|运营|内容|转化|社群|作业|AI/.test(t)) misses.push("还没有贴近这个文件夹的业务场景。");
-  if (/[A-Za-z]{4,}|KPI|SOP|GMV|ROI|AIGC/.test(t) && !/意思是|也就是|说白了/.test(t)) misses.push("用了术语，但没有翻译成小白能懂的话。");
-  if (!/所以|因为|为了|关键|本质|目的是/.test(t)) misses.push("因果关系不够清楚。请说明为什么这件事重要。");
-  if (!misses.length) return { cls: "good", html: "这版已经符合费曼标准：小白能懂、有业务场景、有因果。下一步把它改成 60 秒口播。" };
-  return { cls: "warn", html: `<strong>补这几处会更清楚：</strong><ul>${misses.map(m => `<li>${m}</li>`).join("")}</ul>` };
-}
-
-function renderQuiz() {
-  const list = quizBank.sort(() => Math.random() - .5).slice(0, 5);
-  $("#quizList").innerHTML = list.map((item, i) => `
-    <article class="quizCard" data-answer="${item.answer}">
-      <h3>${i + 1}. ${item.q}</h3>
-      <div class="quizOptions">${item.options.map((op, idx) => `<button data-index="${idx}">${op}</button>`).join("")}</div>
-      <p class="quizExplain" hidden>${item.explain}</p>
+function renderPrompts() {
+  $("#promptGrid").innerHTML = prompts.map((item, index) => `
+    <article class="promptCard">
+      <div class="moduleTop">
+        <h3>${item.title}</h3>
+        <span class="badge">${item.tag}</span>
+      </div>
+      <pre id="prompt-${index}">${item.body}</pre>
+      <button class="secondary copyPrompt" data-id="prompt-${index}">复制提示词</button>
     </article>
   `).join("");
 }
 
-function renderSources(q = "") {
-  const query = q.trim().toLowerCase();
-  const list = sources.filter(s => !query || `${s.title} ${s.type} ${s.use} ${s.keywords}`.toLowerCase().includes(query));
-  $("#sourceList").innerHTML = list.map(s => `
-    <article class="sourceCard">
-      <div class="moduleTop">
-        <h3>${s.title}</h3>
-        <span class="badge">${s.type}</span>
-      </div>
-      <div class="sourceMeta">
-        <span class="pill">${s.count}</span>
-        <span class="pill">${s.use}</span>
-      </div>
-      <p><strong>本地资料路径：</strong>${s.path}</p>
-    </article>
-  `).join("") || `<article class="sourceCard"><p>没有找到匹配资料。</p></article>`;
-}
-
-function renderNotes() {
-  if (!state.notes.length) {
-    $("#noteList").innerHTML = `<article class="noteCard"><p>还没有学习记录。先去“费曼练习”讲明白一个概念。</p></article>`;
-    return;
-  }
-  $("#noteList").innerHTML = state.notes.map((n, i) => `
-    <article class="noteCard">
-      <div class="moduleTop">
-        <h3>${n.title}</h3>
-        <button class="ghost deleteNote" data-index="${i}">删除</button>
-      </div>
-      <p>${n.time}</p>
-      <pre>${n.text}</pre>
+function renderCases() {
+  $("#caseGrid").innerHTML = cases.map(item => `
+    <article class="caseCard">
+      <span class="badge">${item.tag}</span>
+      <h3>${item.title}</h3>
+      <p><strong>痛点：</strong>${item.pain}</p>
+      <p><strong>洞察：</strong>${item.insight}</p>
+      <p><strong>运营动作：</strong>${item.action}</p>
     </article>
   `).join("");
+}
+
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showToast(text) {
+  const toast = $("#toast");
+  toast.textContent = text;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 1800);
 }
 
 function bind() {
-  $$(".nav").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
-  $("#roadmapFilter").addEventListener("change", e => renderLessons(e.target.value));
-  $("#lessonSelect").addEventListener("change", e => renderBrief(e.target.value));
-  $("#checkExplain").addEventListener("click", () => {
-    const result = diagnose($("#explainInput").value);
-    $("#diagnosis").className = `diagnosis ${result.cls}`;
-    $("#diagnosis").innerHTML = result.html;
+  document.body.addEventListener("click", async (event) => {
+    const scroll = event.target.closest("[data-scroll]");
+    const filter = event.target.closest(".filterBtn");
+    const flip = event.target.closest(".flipCard");
+    const mark = event.target.closest(".markCard");
+    const qButton = event.target.closest(".qButton");
+    const copy = event.target.closest(".copyPrompt");
+
+    if (scroll) scrollToSection(scroll.dataset.scroll);
+
+    if (filter) {
+      $$(".filterBtn").forEach(btn => btn.classList.remove("active"));
+      filter.classList.add("active");
+      renderCards(filter.dataset.cat);
+    }
+
+    if (flip && !event.target.closest("button")) {
+      flip.classList.toggle("flipped");
+    }
+
+    if (mark) {
+      const id = mark.dataset.id;
+      state.mastered = state.mastered.includes(id)
+        ? state.mastered.filter(item => item !== id)
+        : [...state.mastered, id];
+      save();
+      renderCards($(".filterBtn.active")?.dataset.cat || "全部");
+    }
+
+    if (qButton) {
+      state.currentQuestion = qButton.dataset.id;
+      renderQuestions();
+    }
+
+    if (copy) {
+      const text = document.getElementById(copy.dataset.id).textContent;
+      await navigator.clipboard.writeText(text);
+      showToast("提示词已复制");
+    }
   });
-  $("#saveExplain").addEventListener("click", () => {
-    const text = $("#explainInput").value.trim();
+
+  $("#showReference").addEventListener("click", () => {
+    const q = questions.find(item => item.id === state.currentQuestion);
+    const answer = $("#answerInput").value.trim();
+    if (!answer) {
+      $("#referenceBox").className = "diagnosis warn";
+      $("#referenceBox").innerHTML = "先写一版自己的解释，再看参考答案。费曼法的关键是先暴露自己的理解。";
+      return;
+    }
+    state.answers[q.id] = answer;
+    save();
+    $("#referenceBox").className = "diagnosis good";
+    $("#referenceBox").innerHTML = `<strong>参考答案：</strong><p>${q.ref}</p>`;
+  });
+
+  $("#saveAnswer").addEventListener("click", () => {
+    const q = questions.find(item => item.id === state.currentQuestion);
+    const text = $("#answerInput").value.trim();
     if (!text) return;
-    const lesson = lessons.find(l => l.id === $("#lessonSelect").value);
-    state.notes.unshift({ title: lesson.title, text, time: new Date().toLocaleString("zh-CN") });
-    if (!state.done.includes(lesson.id)) state.done.push(lesson.id);
-    $("#explainInput").value = "";
-    $("#diagnosis").className = "diagnosis good";
-    $("#diagnosis").textContent = "已保存。你已经把一个知识点从“看过”推进到“讲过”。";
-    persist();
-    renderLessons($("#roadmapFilter").value);
-    renderNotes();
+    state.answers[q.id] = text;
+    const id = `question-${q.id}`;
+    if (!state.mastered.includes(id)) state.mastered.push(id);
+    save();
+    showToast("已保存并标记掌握");
   });
-  $("#newQuiz").addEventListener("click", renderQuiz);
-  $("#sourceSearch").addEventListener("input", e => renderSources(e.target.value));
-  $("#resetProgress").addEventListener("click", () => {
-    if (!confirm("确认重置这个网站的本地学习进度吗？")) return;
-    state.done = [];
-    state.notes = [];
-    persist();
-    renderLessons();
-    renderNotes();
-  });
-  $("#exportNotes").addEventListener("click", () => {
-    const body = state.notes.map(n => `# ${n.title}\n${n.time}\n\n${n.text}`).join("\n\n---\n\n") || "暂无学习记录";
-    const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "AI课职场运营费曼学习记录.txt";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  });
-  document.body.addEventListener("click", e => {
-    const jump = e.target.closest(".practiceJump");
-    const toggle = e.target.closest(".toggleDone");
-    const option = e.target.closest(".quizOptions button");
-    const del = e.target.closest(".deleteNote");
-    if (jump) {
-      $("#lessonSelect").value = jump.dataset.id;
-      renderBrief(jump.dataset.id);
-      switchView("practice");
-    }
-    if (toggle) {
-      const id = toggle.dataset.id;
-      state.done = state.done.includes(id) ? state.done.filter(x => x !== id) : [...state.done, id];
-      persist();
-      renderLessons($("#roadmapFilter").value);
-    }
-    if (option) {
-      const card = option.closest(".quizCard");
-      const answer = Number(card.dataset.answer);
-      card.querySelectorAll("button").forEach(btn => {
-        const index = Number(btn.dataset.index);
-        btn.classList.toggle("correct", index === answer);
-        btn.classList.toggle("wrong", btn === option && index !== answer);
-      });
-      card.querySelector(".quizExplain").hidden = false;
-    }
-    if (del) {
-      state.notes.splice(Number(del.dataset.index), 1);
-      persist();
-      renderNotes();
-    }
+
+  $("#clearAnswer").addEventListener("click", () => {
+    $("#answerInput").value = "";
+    $("#referenceBox").className = "diagnosis empty";
+    $("#referenceBox").innerHTML = "写完后点击“对照参考答案”。";
   });
 }
 
 function init() {
   renderProgress();
-  renderStarter();
-  renderLessons();
-  renderSelect();
-  renderQuiz();
-  renderSources();
-  renderNotes();
+  renderCourses();
+  renderCardFilters();
+  renderCards();
+  renderQuestions();
+  renderPrompts();
+  renderCases();
   bind();
 }
 

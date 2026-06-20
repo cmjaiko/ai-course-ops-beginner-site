@@ -3,133 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI课、职场和运营｜新手费曼学习站</title>
+  <title>AI课职场运营｜费曼学习系统</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div>
-      <p class="eyebrow">基于“AI课、职场和运营”文件夹</p>
-      <h1>新手费曼学习站</h1>
+      <p class="eyebrow">AI课、职场和运营</p>
+      <h1>费曼学习系统</h1>
     </div>
+    <nav class="topNav" aria-label="页面导航">
+      <button class="navLink" data-scroll="courses">课程路径</button>
+      <button class="navLink" data-scroll="cards">知识闪卡</button>
+      <button class="navLink" data-scroll="feynman">费曼测试</button>
+      <button class="navLink" data-scroll="prompts">提示词库</button>
+      <button class="navLink" data-scroll="cases">案例拆解</button>
+    </nav>
     <div class="progressBox">
       <span id="progressText">0%</span>
       <div class="progressTrack"><div id="progressBar"></div></div>
     </div>
   </header>
 
-  <main class="layout">
-    <aside class="sidebar">
-      <button class="nav active" data-view="start">入门总览</button>
-      <button class="nav" data-view="roadmap">学习路线</button>
-      <button class="nav" data-view="practice">费曼练习</button>
-      <button class="nav" data-view="quiz">小测验</button>
-      <button class="nav" data-view="sources">资料地图</button>
-      <button class="nav" data-view="notes">学习记录</button>
-    </aside>
-
-    <section class="content">
-      <section id="start" class="view active">
-        <div class="hero">
-          <div>
-            <p class="eyebrow">给刚转运营的新手</p>
-            <h2>先把资料学成“能干活”的运营地图</h2>
-            <p>这个站只使用 `AI课、职场和运营` 文件夹：AI 课程资料、1V1 学员答疑、职场资料、运营资料。学习目标不是背知识，而是能讲清楚用户是谁、课程卖什么、内容怎么获客、私域怎么转化、社群怎么交付。</p>
-          </div>
-          <div class="heroStats">
-            <div><strong>5步</strong><span>新手路线</span></div>
-            <div><strong>126</strong><span>业务资料</span></div>
-            <div><strong>6类</strong><span>真实用户</span></div>
-          </div>
+  <main class="siteMain">
+    <section class="productHero">
+      <div class="heroInner">
+        <p class="heroTag">给运营新人的 5 天入门系统</p>
+        <h2>把资料库学成能干活的 AI 课运营能力</h2>
+        <p>基于“AI课、职场和运营”文件夹提炼，不公开原始资料。你会用费曼法讲清楚课程卖点、用户画像、内容获客、成交转化和社群交付。</p>
+        <div class="heroActions">
+          <button data-scroll="courses">从课程路径开始</button>
+          <button class="secondary" data-scroll="feynman">直接做费曼测试</button>
         </div>
+      </div>
+      <div class="heroStats">
+        <div><strong>5</strong><span>学习阶段</span></div>
+        <div><strong>9</strong><span>核心概念</span></div>
+        <div><strong>6</strong><span>用户案例</span></div>
+      </div>
+    </section>
 
-        <div class="feynmanSteps">
-          <div><span>1</span><strong>看懂</strong><p>先读小白解释，抓住最小概念。</p></div>
-          <div><span>2</span><strong>复述</strong><p>不用术语，讲给完全不懂的人。</p></div>
-          <div><span>3</span><strong>举例</strong><p>必须放进 AI 课运营场景。</p></div>
-          <div><span>4</span><strong>补洞</strong><p>回到对应资料，修正你的解释。</p></div>
+    <section id="courses" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Learning Path</p>
+          <h2>课程路径</h2>
+          <p>从“我不懂运营”到“我能拆业务、写话术、做交付”。</p>
         </div>
+      </div>
+      <div id="coursePath" class="coursePath"></div>
+    </section>
 
-        <div class="sectionTitle">
-          <h3>今天先做这 3 件事</h3>
-          <button id="resetProgress" class="ghost">重置进度</button>
+    <section id="cards" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Flashcards</p>
+          <h2>知识闪卡</h2>
+          <p>点开卡片，用小白语言理解关键概念。</p>
         </div>
-        <div id="starterCards" class="cardGrid"></div>
-      </section>
+      </div>
+      <div class="filterRow" id="cardFilters"></div>
+      <div id="flashcards" class="flashcardGrid"></div>
+    </section>
 
-      <section id="roadmap" class="view">
-        <div class="sectionTitle">
-          <div>
-            <p class="eyebrow">Beginner Roadmap</p>
-            <h2>5 天快速入门路线</h2>
-          </div>
-          <select id="roadmapFilter">
-            <option value="all">全部</option>
-            <option value="day1">第 1 天</option>
-            <option value="day2">第 2 天</option>
-            <option value="day3">第 3 天</option>
-            <option value="day4">第 4 天</option>
-            <option value="day5">第 5 天</option>
-          </select>
+    <section id="feynman" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Feynman Test</p>
+          <h2>费曼测试</h2>
+          <p>先自己讲，再对照参考答案。讲不明白的地方，就是你真正该补的洞。</p>
         </div>
-        <div id="lessonList" class="moduleList"></div>
-      </section>
-
-      <section id="practice" class="view">
-        <div class="practicePanel">
-          <div class="practiceHead">
-            <div>
-              <p class="eyebrow">Feynman Practice</p>
-              <h2>讲明白才是真的学会</h2>
-            </div>
-            <select id="lessonSelect"></select>
-          </div>
-          <div id="lessonBrief" class="conceptBrief"></div>
-          <label for="explainInput">用自己的话解释给“完全不懂运营的新同事”</label>
-          <textarea id="explainInput" rows="8" placeholder="例：用户画像不是年龄性别这种标签，而是我知道这个学员为什么会买 AI 课、怕什么、想要什么结果，所以我能写出更贴近他的内容和话术。"></textarea>
+      </div>
+      <div class="feynmanLayout">
+        <aside class="questionList" id="questionList"></aside>
+        <article class="practicePanel">
+          <div id="questionBrief" class="conceptBrief"></div>
+          <label for="answerInput">第一遍：讲给完全不懂运营的新同事</label>
+          <textarea id="answerInput" rows="8" placeholder="不要堆术语。说清楚：它是什么、为什么重要、在 AI 课运营里怎么用。"></textarea>
           <div class="actions">
-            <button id="checkExplain">检查解释</button>
-            <button id="saveExplain" class="secondary">保存并标记完成</button>
+            <button id="showReference">对照参考答案</button>
+            <button id="saveAnswer" class="secondary">保存并标记掌握</button>
+            <button id="clearAnswer" class="ghost">清空</button>
           </div>
-          <div id="diagnosis" class="diagnosis empty">写完后点击检查。标准：小白能懂、有业务例子、能说出下一步动作。</div>
-        </div>
-      </section>
+          <div id="referenceBox" class="diagnosis empty">写完后点击“对照参考答案”。</div>
+        </article>
+      </div>
+    </section>
 
-      <section id="quiz" class="view">
-        <div class="sectionTitle">
-          <div>
-            <p class="eyebrow">Beginner Quiz</p>
-            <h2>10 分钟自测</h2>
-          </div>
-          <button id="newQuiz" class="secondary">换一组</button>
+    <section id="prompts" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Prompt Library</p>
+          <h2>提示词库</h2>
+          <p>这些不是原始资料，而是根据资料提炼出的可复用工作模板。</p>
         </div>
-        <div id="quizList" class="quizList"></div>
-      </section>
+      </div>
+      <div id="promptGrid" class="promptGrid"></div>
+    </section>
 
-      <section id="sources" class="view">
-        <div class="sectionTitle">
-          <div>
-            <p class="eyebrow">Source Map</p>
-            <h2>资料地图</h2>
-          </div>
-          <input id="sourceSearch" type="search" placeholder="搜索：AI课、1V1、职场、运营、文案、成交">
+    <section id="cases" class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Case Study</p>
+          <h2>案例拆解</h2>
+          <p>把 1V1 学员答疑提炼成匿名业务案例，用于理解用户和转化。</p>
         </div>
-        <div id="sourceList" class="sourceList"></div>
-      </section>
+      </div>
+      <div id="caseGrid" class="caseGrid"></div>
+    </section>
 
-      <section id="notes" class="view">
-        <div class="sectionTitle">
-          <div>
-            <p class="eyebrow">Learning Notes</p>
-            <h2>我的学习记录</h2>
-          </div>
-          <button id="exportNotes" class="secondary">导出记录</button>
+    <section class="sectionBand">
+      <div class="sectionTitle centered">
+        <div>
+          <p class="eyebrow">Safe Publish</p>
+          <h2>安全发布说明</h2>
+          <p>本网站发布包只包含 HTML/CSS/JS 和提炼后的学习内容，不包含原始 PDF、DOC、Markdown 资料。</p>
         </div>
-        <div id="noteList" class="noteList"></div>
-      </section>
+      </div>
+      <div class="safeBox">
+        <p><strong>不会公开：</strong>运营知识库/01_原始资料 里的 PDF、DOC、逐字稿、1V1 原文。</p>
+        <p><strong>会公开：</strong>学习路径、概念解释、匿名案例摘要、提示词模板、费曼测试题。</p>
+        <p><strong>学习记录：</strong>只存在访问者自己的浏览器 localStorage，不上传服务器。</p>
+      </div>
     </section>
   </main>
 
+  <div id="toast" class="toast">已复制</div>
   <script src="app.js"></script>
 </body>
 </html>
